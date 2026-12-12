@@ -93,6 +93,21 @@ header {
 .stats strong { display: block; font-family: var(--display); font-size: 1.7rem; background: linear-gradient(#f3f7fb, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .stats span { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 section { padding: 64px 0; }
+.bridge { position: relative; height: 56px; color: color-mix(in srgb, var(--cyan) 75%, var(--violet)); }
+.bridge svg { display: block; width: 100%; height: 56px; }
+.bridge path { stroke-dasharray: 9 13; animation: orbit 16s linear infinite; }
+.bridge span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+@keyframes orbit { to { stroke-dashoffset: -220; } }
+@media (prefers-reduced-motion: reduce) {
+  .bridge path { animation: none; }
+}
 .grid2 { display: grid; gap: 16px; }
 .grid3 { display: grid; gap: 16px; }
 @media (min-width: 800px) {
