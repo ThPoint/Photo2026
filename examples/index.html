@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Примеры · Фотометрия Курган</title>
+  <link rel="icon" href="../favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a href="../" style="text-decoration:none;font-weight:700">Фотометрия · Курган</a>
+      <nav class="nav nav-desktop">
+        <a href="../#about">О проекте</a>
+        <a href="../#method">Методика</a>
+        <a href="../#plan">План</a>
+        <a href="../#budget">Смета</a>
+        <a href="./">Примеры</a>
+        <a href="../team/">Команда</a>
+        <a class="ext" href="https://www.aavso.org" target="_blank" rel="noreferrer">AAVSO</a>
+      </nav>
+      <details class="menu">
+        <summary>Меню</summary>
+        <nav class="nav">
+          <a href="../#about">О проекте</a>
+          <a href="../#method">Методика</a>
+          <a href="../#plan">План</a>
+          <a href="../#budget">Смета</a>
+          <a href="./">Примеры</a>
+          <a href="../team/">Команда</a>
+          <a class="ext" href="https://www.aavso.org" target="_blank" rel="noreferrer">AAVSO</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main class="wrap" style="padding:56px 0">
+    <p class="kicker" style="color:var(--cyan)">Примеры</p>
+    <h1 class="grad" style="font-size:clamp(2rem,4vw,3rem);margin-top:12px">Как будет выглядеть результат</h1>
+    <p class="muted" style="max-width:40rem">Это учебные образцы, не наблюдения из Кургана. Настоящая серия появится после первых ясных ночей.</p>
+
+    <section>
+      <h2 style="font-size:1.6rem">Как читать кривую</h2>
+      <p class="muted" style="max-width:40rem">Чем выше точка, тем звезда ярче. Провал — затмение: Алголь на время тускнеет. Усы у точки — погрешность измерения.</p>
+      <figure class="card pad" style="margin-top:20px">
+        <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="Пример кривой блеска Алголя">
+          <line x1="36" y1="16" x2="36" y2="140" stroke="#93a4b8" stroke-opacity="0.35" />
+          <line x1="36" y1="140" x2="300" y2="140" stroke="#93a4b8" stroke-opacity="0.35" />
+          <g stroke="#3ad7f5">
+            <line x1="36" y1="28" x2="36" y2="36" /><line x1="70" y1="28" x2="70" y2="38" />
+            <line x1="104" y1="38" x2="104" y2="50" /><line x1="132" y1="68" x2="132" y2="82" />
+            <line x1="152" y1="102" x2="152" y2="118" /><line x1="172" y1="112" x2="172" y2="128" />
+            <line x1="192" y1="78" x2="192" y2="94" /><line x1="216" y1="32" x2="216" y2="44" />
+            <line x1="256" y1="26" x2="256" y2="34" /><line x1="296" y1="28" x2="296" y2="40" />
+          </g>
+          <g fill="#e6c27a">
+            <circle cx="36" cy="32" r="3.2" /><circle cx="70" cy="33" r="3.2" />
+            <circle cx="104" cy="44" r="3.2" /><circle cx="132" cy="75" r="3.2" />
+            <circle cx="152" cy="110" r="3.2" /><circle cx="172" cy="120" r="3.2" />
+            <circle cx="192" cy="86" r="3.2" /><circle cx="216" cy="38" r="3.2" />
+            <circle cx="256" cy="30" r="3.2" /><circle cx="296" cy="34" r="3.2" />
+          </g>
+          <text x="160" y="162" text-anchor="middle" fill="#93a4b8" font-size="11">часы от начала серии</text>
+          <text x="14" y="84" fill="#93a4b8" font-size="11" transform="rotate(-90 14 84)">ярче вверх</text>
+        </svg>
+        <figcaption class="muted">Учебный минимум β Персея. Глубина около одной звёздной величины, погрешность 0,03–0,06.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2 style="font-size:1.6rem">Фрагмент отчёта AAVSO</h2>
+      <p class="muted" style="max-width:40rem">В таком виде данные отдают в AAVSO Extended File: имя звезды, момент, блеск, погрешность, фильтр и звёзды сравнения.</p>
+      <pre class="card pad" style="margin-top:20px;overflow:auto;color:var(--cyan);font-size:13px;line-height:1.55">#TYPE=Extended
+#OBSCODE=XXXX
+#SOFTWARE=Siril + Photutils, учебный пример
+#DELIM=,
+#DATE=JD
+#OBSTYPE=CCD
+#NAME,DATE,MAG,MERR,FILT,TRANS,MTYPE,CNAME,CMAG,KNAME,KMAG,AMASS,GROUP,CHART,NOTES
+bet Per,2460701.31250,2.14,0.04,TG,NO,DIFF,HIP 14576,2.12,HIP 14354,3.69,1.18,1,X00000,example not a real observation
+bet Per,2460701.35417,3.21,0.06,TG,NO,DIFF,HIP 14576,2.12,HIP 14354,3.69,1.09,1,X00000,example eclipse minimum</pre>
+    </section>
+  </main>
+</body>
+</html>
