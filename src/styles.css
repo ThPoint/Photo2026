@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #071018;
+  --color-bg-2: #0b1826;
+  --color-surface: #102033;
+  --color-surface-2: #163049;
+  --color-fg: #f3f7fb;
+  --color-muted: #93a4b8;
+  --color-cyan: #3ad7f5;
+  --color-cyan-dim: #0e3d4d;
+  --color-violet: #9b8cff;
+  --color-violet-dim: #2a2458;
+  --color-gold: #e6c27a;
+  --color-line: #234058;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Unbounded", "Manrope", system-ui, sans-serif;
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse 70% 40% at 100% -10%, color-mix(in srgb, var(--color-violet) 28%, transparent), transparent 55%),
+      radial-gradient(ellipse 50% 35% at 0% 10%, color-mix(in srgb, var(--color-cyan) 14%, transparent), transparent 50%),
+      var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-40px);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.curve-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.panel {
+  border: 1px solid color-mix(in srgb, var(--color-cyan) 18%, var(--color-line));
+  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 7%, transparent);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.panel:hover {
+  border-color: color-mix(in srgb, var(--color-cyan) 55%, var(--color-line));
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel:hover {
+    transform: none;
+  }
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.kicker::before {
+  content: "";
+  width: 1.75rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-violet));
+}
+
+.grad-text {
+  background: linear-gradient(100deg, var(--color-cyan) 0%, var(--color-fg) 42%, var(--color-violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grad-line {
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-violet), var(--color-gold));
+}
+
+.grad-btn {
+  background: linear-gradient(120deg, var(--color-cyan), color-mix(in srgb, var(--color-cyan) 55%, white), var(--color-violet));
+  color: var(--color-bg);
+}
+
+.grad-num {
+  background: linear-gradient(180deg, var(--color-fg), var(--color-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
