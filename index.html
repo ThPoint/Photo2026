@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Фотометрия Курган</title>
+  <link rel="icon" href="favicon.svg" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a href="./" style="text-decoration:none;font-weight:700">Фотометрия · Курган</a>
+      <nav class="nav">
+        <a href="#about">О проекте</a>
+        <a href="#method">Методика</a>
+        <a href="#plan">План</a>
+        <a href="#budget">Смета</a>
+        <a href="team/">Команда</a>
+        <a class="ext" href="https://www.aavso.org" target="_blank" rel="noreferrer">AAVSO</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <img class="bg" src="media/hero.jpg" alt="Телескоп под зимним небом" />
+      <div class="shade"></div>
+      <div class="wrap">
+        <p class="kicker" style="color:var(--cyan)">Космические технологии</p>
+        <h1 class="grad" style="font-size:clamp(2rem,5vw,3.5rem);max-width:18ch;margin-top:12px">Дифференциальная фотометрия переменных звёзд</h1>
+        <p class="lead">Прозрачность атмосферы Курганской области на малом автоматизированном телескопе. Национальный проект «Космос».</p>
+        <p class="muted">Матвей Пугачев Михайлович · Гимназия №31, г. Курган<br />Хабаров Сергей Владимирович, учитель информатики</p>
+        <div class="row">
+          <a class="btn main" href="#about">О проекте</a>
+          <a class="btn ghost" href="#method">Методика</a>
+          <a class="btn ghost" href="team/">Команда</a>
+        </div>
+        <div class="stats">
+          <div><strong>≥ 8</strong><span>ночей</span></div>
+          <div><strong>≥ 5 ч</strong><span>серия</span></div>
+          <div><strong>3</strong><span>звезды</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <p class="kicker" style="color:var(--gold)">Проблема</p>
+        <h2 style="font-size:2rem;margin-top:8px;max-width:20ch">Можно ли доверять фотометрии малого телескопа?</h2>
+        <p class="muted" style="max-width:46rem">Для апертуры около 50 мм точность заранее неизвестна. Холод, городская засветка и зимняя атмосфера меняют результат.</p>
+        <div class="grid2" style="margin-top:24px">
+          <figure class="card">
+            <video src="media/slew.mp4" poster="media/hero.jpg" autoplay muted loop playsinline></video>
+            <figcaption class="pad muted">Телескоп ведёт поле, пока звёзды проходят минимум.</figcaption>
+          </figure>
+          <figure class="card">
+            <img src="media/glow.jpg" alt="Засветка и тёмное небо" />
+            <figcaption class="pad muted">Засветка снижает контраст и растит погрешность.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" style="background:var(--bg2)">
+      <div class="wrap">
+        <p class="kicker" style="color:var(--violet)">Методика</p>
+        <h2 style="font-size:2rem;margin-top:8px">Как измеряется блеск</h2>
+        <p class="muted" style="max-width:46rem">Атмосфера меняет все звёзды в кадре, поэтому переменную V сравнивают с соседями C. Разброс контрольной K — это погрешность.</p>
+        <div class="grid2" style="margin-top:24px">
+          <figure class="card">
+            <img src="media/field.jpg" alt="Звёздное поле" />
+            <figcaption class="pad">V — переменная · C — сравнения · K — контрольная</figcaption>
+          </figure>
+          <figure class="card">
+            <video src="media/eclipse.mp4" poster="media/field.jpg" autoplay muted loop playsinline></video>
+            <figcaption class="pad muted">Переменная тускнеет в затмении. Сравнения остаются опорой.</figcaption>
+          </figure>
+        </div>
+        <div class="grid2" style="margin-top:16px">
+          <article class="card pad">
+            <h3>Метод Бугера</h3>
+            <p class="muted">Каталожные звёзды на разных высотах дают коэффициент поглощения k. Его сопоставляют с облачностью, температурой, влажностью, Луной и фоном неба.</p>
+          </article>
+          <article class="card pad">
+            <h3>Конвейер</h3>
+            <ul class="clean">
+              <li>Siril — калибровка кадров</li>
+              <li>Python, Astropy, Photutils — апертуры</li>
+              <li>Кривая блеска и погрешности</li>
+              <li>CSV и отчёт AAVSO Extended File</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan">
+      <div class="wrap">
+        <h2 style="font-size:2rem">План: январь — март</h2>
+        <div class="grid4" style="margin-top:24px;display:grid;gap:12px">
+          <article class="card pad"><p class="muted">1–15 января</p><h3>Подготовка</h3><p class="muted">Отбор звёзд, настройка станции, методика.</p></article>
+          <article class="card pad"><p class="muted">16–31 января</p><h3>Наблюдения</h3><p class="muted">Не меньше 4 ночей и база с метаданными.</p></article>
+          <article class="card pad"><p class="muted">1–14 февраля</p><h3>Обработка</h3><p class="muted">Кривые, коэффициент k, первые оценки точности.</p></article>
+          <article class="card pad"><p class="muted">15–28 февраля</p><h3>Итоги</h3><p class="muted">Отчёты, архив и открытый код.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="budget" style="background:var(--bg2)">
+      <div class="wrap">
+        <p class="kicker" style="color:var(--gold)">Смета</p>
+        <h2 style="font-size:2rem;margin-top:8px">Оборудование станции</h2>
+        <p class="muted">Запрашиваемое финансирование: 100 000 ₽</p>
+        <div class="grid2" style="margin-top:24px">
+          <img class="card" src="media/scope.jpg" alt="Seestar S50 Pro" />
+          <div class="card pad">
+            <div class="price"><span>Телескоп ZWO Seestar S50 Pro</span><b>70 000 ₽</b></div>
+            <div class="price"><span>Электростанция 80 А·ч</span><b>15 000 ₽</b></div>
+            <div class="price"><span>Raspberry Pi 3</span><b>5 000 ₽</b></div>
+            <div class="price"><span>SSD 512 ГБ</span><b>7 000 ₽</b></div>
+            <div class="price"><span>Корпус, SD-карта, подложка</span><b>4 000 ₽</b></div>
+            <div class="price"><span>Пошлина на ввоз</span><b>10 000 ₽</b></div>
+            <div class="price"><span>Итого</span><b>111 000 ₽</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">Матвей Пугачев, Богдан Муратов и Сергей Хабаров · Гимназия №31, Курган · <a href="team/">Команда</a></div>
+  </footer>
+</body>
+</html>
